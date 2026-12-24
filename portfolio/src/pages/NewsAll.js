@@ -3,7 +3,12 @@ import { newsList } from '../datas/newsData.js';
 export function initNewsAll(container) {
   const section = document.createElement('section');
   section.id = 'news-all';
-  section.className = 'w-full min-h-screen flex flex-col items-center bg-cover bg-center bg-no-repeat px-4 py-16';
+  section.className = `relative isolate w-full min-h-screen flex flex-col items-center px-4 py-16`;
+
+  section.style.backgroundImage = `url('${import.meta.env.BASE_URL}img/background/momiji_BackGround.webp')`;
+  section.style.backgroundSize = 'cover';
+  section.style.backgroundPosition = 'center';
+  section.style.backgroundRepeat = 'no-repeat';
 
   // ========================================
   // ニュースを日付の新しい順に並べる
@@ -54,6 +59,17 @@ export function initNewsAll(container) {
     const currentNews = sortedNews.slice(startIndex, endIndex);
 
     section.innerHTML = `
+
+      <!-- 右上のキャラクター画像 -->
+      <img
+        src="${import.meta.env.BASE_URL}img/profile/koma_news.webp"
+        alt="koma立ち絵"
+        class="absolute top-4 left-[65%] md:left-[65%] lg:left-[60%]
+        w-40 sm:w-52
+        h-auto object-contain
+        z-50 pointer-events-none"
+      >
+
       <!-- タイトル -->
       <div class="text-center">
 

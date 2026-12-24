@@ -84,7 +84,7 @@ export function initNews(container) {
 
 
     <!-- さらに見る -->
-    <div class="items-center justify-end mt-20">
+    <div class="items-center justify-end mt-10">
       <a href="${import.meta.env.BASE_URL}news.html"
       class="px-10 py-4 bg-orange-400 text-white text-lg font-bold rounded-2xl shadow-lg hover:bg-orange-300 hover:-translate-y-1 transition">
         さらに見る　▶
