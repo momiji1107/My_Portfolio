@@ -1,5 +1,7 @@
+
 import { skillCategories } from '../datas/skillData.js';
 import { skillLevels } from './SkillLevel.js';
+import { initScrollAnimation } from '../utils/scrollAnimation.js';
 
 export function initSkillSet(container) {
     const section = document.createElement('section');
@@ -19,22 +21,22 @@ export function initSkillSet(container) {
 
     const title = document.createElement('h2');
     title.textContent = 'Skill Set';
-    title.className = 'text-center text-5xl sm:text-6xl font-serif italic font-bold text-[#8b4b20] drop-shadow-sm';
+    title.className = 'scroll-animate text-center text-5xl sm:text-6xl font-serif italic font-bold text-[#8b4b20] drop-shadow-sm';
 
     const subtitle = document.createElement('p');
     subtitle.textContent = '- スキルセット -';
-    subtitle.className = 'font-serif mt-2 text-center text-lg font-bold text-[#704522]';
+    subtitle.className = 'scroll-animate scroll-delay-1 font-serif mt-2 text-center text-lg font-bold text-[#704522]';
 
     const description = document.createElement('p');
     description.textContent = 'これまでに学んだ技術や、制作に活かしているスキルを紹介します。';
-    description.className = 'mt-4 mb-8 text-center text-sm sm:text-base text-[#704522]';
+    description.className = 'scroll-animate scroll-delay-2 mt-4 mb-8 text-center text-sm sm:text-base text-[#704522]';
 
     // ==================================================
     // タブ
     // ==================================================
 
     const tabContainer = document.createElement('div');
-    tabContainer.className = 'w-full flex flex-wrap justify-center gap-2 mb-6';
+    tabContainer.className = 'scroll-animate scroll-delay-3 w-full flex flex-wrap justify-center gap-2 mb-6';
 
     // ==================================================
     // スキルカード表示エリア
@@ -84,9 +86,9 @@ export function initSkillSet(container) {
     // スキルカードを作成
     // ==================================================
 
-    function createSkillCard(skill) {
+    function createSkillCard(skill, index) {
         const card = document.createElement('div');
-        card.className = 'group relative w-full min-h-[250px] bg-[#fffaf0]/95 border border-[#d8c19c] rounded-xl shadow-md overflow-hidden p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl';
+        card.className = `scroll-animate ${index % 3 === 0 ? 'scroll-delay-1' : index % 3 === 1 ? 'scroll-delay-2' : 'scroll-delay-3'} group relative w-full min-h-[250px] bg-[#fffaf0]/95 border border-[#d8c19c] rounded-xl shadow-md overflow-hidden p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl`;
 
         // --------------------------------------------------
         // アイコン
@@ -177,7 +179,7 @@ export function initSkillSet(container) {
         // ----------------------------------------------
 
         const categoryTitle = document.createElement('div');
-        categoryTitle.className = 'flex items-center justify-center gap-3 mb-5';
+        categoryTitle.className = 'scroll-animate flex items-center justify-center gap-3 mb-5';
 
         const categoryIcon = document.createElement('span');
         categoryIcon.textContent = category.icon;
@@ -199,11 +201,14 @@ export function initSkillSet(container) {
         const grid = document.createElement('div');
         grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5';
 
-        category.skills.forEach((skill) => {
-            grid.appendChild(createSkillCard(skill));
+        category.skills.forEach((skill, index) => {
+            grid.appendChild(createSkillCard(skill, index));
         });
 
         cardContainer.appendChild(grid);
+
+        // 新しく生成した要素にもスクロールアニメーションを適用
+        initScrollAnimation(cardContainer);
     }
 
     // ==================================================
@@ -255,4 +260,7 @@ export function initSkillSet(container) {
 
     renderTabs();
     renderCards();
+
+    // タイトル・説明文・タブにもスクロールアニメーションを適用
+    initScrollAnimation(section);
 }

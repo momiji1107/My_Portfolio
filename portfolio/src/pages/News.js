@@ -19,7 +19,7 @@ export function initNews(container) {
   const latestNews = sortedNews.slice(0, 3);
 
   section.innerHTML = `
-  <div class="w-full min-h-screen flex flex-col items-center py-10">
+  <div class="w-full min-h-screen flex flex-col items-center py-0">
     <div class="text-center">
       <h2 class="tracking-wide mb-1 text-center text-5xl sm:text-6xl font-serif italic font-bold text-[#8b4b20] drop-shadow-sm">
         News

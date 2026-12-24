@@ -1,3 +1,4 @@
+
 const mindsetList = [
     {
         number: '01',
@@ -26,11 +27,13 @@ const mindsetList = [
     }
 ];
 
+import { initScrollAnimation } from '../utils/scrollAnimation.js';
+
 export function initMindSet(container) {
   const section = document.createElement('section');
   section.id = 'mindset';
   section.className = 'relative w-full min-h-screen flex items-center justify-center py-10 pb-20 bg-cover bg-center bg-no-repeat';
-  
+
   // 背景を少し白くするオーバーレイ
   const overlay = document.createElement('div');
   overlay.className = 'absolute inset-0 bg-orange-50/30';
@@ -45,8 +48,13 @@ export function initMindSet(container) {
 
   header.innerHTML = `
     <div class="max-w-3xl mx-auto text-center px-4">
-      <h2 class="text-center text-5xl sm:text-6xl font-serif italic font-bold text-[#8b4b20] drop-shadow-sm">Mind Set</h2>
-      <p class="font-serif mt-2 text-center text-lg font-bold text-[#704522]">- 価値観・個人理念 -</p>
+      <h2 class="scroll-animate text-center text-5xl sm:text-6xl font-serif italic font-bold text-[#8b4b20] drop-shadow-sm">
+        Mind Set
+      </h2>
+
+      <p class="scroll-animate scroll-delay-1 font-serif mt-2 text-center text-lg font-bold text-[#704522]">
+        - 価値観・個人理念 -
+      </p>
     </div>
   `;
 
@@ -61,18 +69,28 @@ export function initMindSet(container) {
 
     const isRight = index % 2 === 1;
 
-    item.className = `w-full px-10 max-w-[800px] mx-auto flex ${isRight ? 'justify-end' : 'justify-start'} lg:max-w-full`;
+    item.className = `
+      scroll-animate
+      w-full px-10 max-w-[800px] mx-auto flex
+      ${isRight ? 'justify-end' : 'justify-start'}
+      lg:max-w-full
+    `;
 
     const inner = document.createElement('div');
 
-    inner.className = `w-full sm:w-4/5 lg:w-3/5 ${isRight ? 'lg:mr-10' : 'lg:ml-40'}`;
+    inner.className = `
+      w-full sm:w-4/5 lg:w-3/5
+      ${isRight ? 'lg:mr-10' : 'lg:ml-40'}
+    `;
 
     inner.innerHTML = `
       <div class="flex items-center gap-4 mb-3">
         <span class="text-orange-500 text-2xl">✦</span>
+
         <span class="text-orange-500 text-lg sm:text-xl tracking-[0.2em] font-serif">
           ${mindset.number}
         </span>
+
         <span class="h-px flex-1 max-w-20 bg-orange-400"></span>
       </div>
 
@@ -93,6 +111,9 @@ export function initMindSet(container) {
 
   section.appendChild(overlay);
   section.appendChild(content);
-  
+
   container.appendChild(section);
+
+  // スクロールアニメーションを初期化
+  initScrollAnimation(section);
 }

@@ -1,3 +1,4 @@
+import { initScrollAnimation } from '../utils/scrollAnimation.js';
 
 export function initProfile(container) {
   const section = document.createElement('section');
@@ -18,24 +19,23 @@ export function initProfile(container) {
       <div class="relative z-20 flex flex-col items-center text-center
       w-full lg:w-auto lg:max-w-[450px]">
 
-        <!-- タイトルとサブタイトル -->
-        <div class="flex flex-col items-center text-center">
-          <h2 class="tracking-wide text-6xl font-serif italic font-bold text-[#8b4b20] drop-shadow-sm">
-            Profile
-          </h2>
+        <!-- タイトル -->
+        <h2 class="scroll-animate tracking-wide text-6xl font-serif italic font-bold text-[#8b4b20] drop-shadow-sm">
+          Profile
+        </h2>
 
-          <p class="font-serif mt-2 text-lg font-bold text-[#704522]">
-            - 自己紹介 -
-          </p>
-        </div>
+        <!-- サブタイトル -->
+        <p class="scroll-animate scroll-delay-1 font-serif mt-2 text-lg font-bold text-[#704522]">
+          - 自己紹介 -
+        </p>
 
         <!-- 本文 -->
-        <p class="mt-8 text-lg text-neutral-950 font-bold font-mono leading-relaxed"
+        <p class="scroll-animate scroll-delay-2 mt-8 text-lg text-neutral-950 font-bold font-mono leading-relaxed"
         style="text-shadow: 0px 0px 10px rgb(255, 239, 210);">
           ゲームクリエイターになるため日々勉強中。<br/>
           幼い頃から"ものづくり"が大好きで、<br/>
           現在はその情熱をゲーム制作に注いでいる。<br/>
-          新しい体験への期待と心に残る想い出を届けたい。<br/>
+          新しい体験へのわくわくと心に残る想い出を届けたい。<br/>
           好きな食べ物はお寿司とパスタ。<br/>
           #GameDesign #Unity #Programming
         </p>
@@ -46,7 +46,7 @@ export function initProfile(container) {
       <img
         src="${import.meta.env.BASE_URL}img/profile/koma_desk.webp"
         alt="koma立ち絵"
-        class="relative z-10 w-full max-w-sm h-auto
+        class="scroll-animate scroll-delay-3 relative z-10 w-full max-w-sm h-auto
         lg:w-auto lg:max-w-[400px]"
       >
 
@@ -54,4 +54,25 @@ export function initProfile(container) {
   `;
 
   container.appendChild(section);
+
+  // ========================================
+  // スクロールアニメーション
+  // ========================================
+
+  const animatedElements = section.querySelectorAll('.scroll-animate');
+
+  const observer = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.15
+  });
+
+  animatedElements.forEach(element => {
+    observer.observe(element);
+  });
 }
