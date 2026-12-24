@@ -5,11 +5,6 @@ export function initWorks(container) {
   section.id = 'works';
   section.className = 'w-full flex flex-col items-center justify-start bg-cover bg-center bg-no-repeat pb-16';
   
-  section.style.backgroundImage = `url('${import.meta.env.BASE_URL}img/background/momiji_BackGround.webp')`;
-  section.style.backgroundSize = 'cover';
-  section.style.backgroundPosition = 'center';
-  section.style.backgroundRepeat = 'no-repeat';
-  
   section.innerHTML = `
     <div id="works-paper" class="relative w-full max-w-7xl overflow-hidden rounded-sm px-6 pt-10 sm:px-12 md:px-20 lg:px-28">
       <div class="w-full max-w-3xl mx-auto text-center px-4 mb-12">

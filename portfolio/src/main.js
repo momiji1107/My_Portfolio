@@ -17,8 +17,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // メインコンテナ（<main>）を生成して配置
   const main = document.createElement('main');
-  main.className = 'flex-grow';
-  app.appendChild(main);
+  main.className = 'flex-grow relative isolate';
+
+  // Profile以降で共有する固定背景
+  main.style.setProperty(
+    '--section-background',
+    `url('${import.meta.env.BASE_URL}img/background/momiji_BackGround.webp')`
+  );
+
+app.appendChild(main);
 
   // 各ページ・セクションの中身をDOMに挿入
   initTop(main);

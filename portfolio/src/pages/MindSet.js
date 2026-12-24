@@ -31,11 +31,6 @@ export function initMindSet(container) {
   section.id = 'mindset';
   section.className = 'relative w-full min-h-screen flex items-center justify-center py-10 pb-20 bg-cover bg-center bg-no-repeat';
   
-  section.style.backgroundImage = `url('${import.meta.env.BASE_URL}img/background/momiji_BackGround.webp')`;
-  section.style.backgroundSize = 'cover';
-  section.style.backgroundPosition = 'center';
-  section.style.backgroundRepeat = 'no-repeat';
-  
   // 背景を少し白くするオーバーレイ
   const overlay = document.createElement('div');
   overlay.className = 'absolute inset-0 bg-orange-50/30';
