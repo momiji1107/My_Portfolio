@@ -1,4 +1,5 @@
 import { worksData } from '../datas/worksData.js';
+import { initScrollAnimation } from '../utils/scrollAnimation.js';
 
 export function initWorks(container) {
   const section = document.createElement('section');
