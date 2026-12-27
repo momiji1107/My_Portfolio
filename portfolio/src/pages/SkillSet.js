@@ -55,12 +55,12 @@ export function initSkillSet(container) {
 
         } else if (window.innerWidth < 1024) {
             // タブレット
-            komaImage.style.top = '30px';
-            komaImage.style.left = 'calc(50% - 450px)';
+            komaImage.style.top = '-60px';
+            komaImage.style.left = 'calc(50% - 400px)';
 
         } else {
             // PC
-            komaImage.style.top = '0px';
+            komaImage.style.top = '-30px';
             komaImage.style.left = 'calc(50% - 550px)';
         }
     }
@@ -73,11 +73,7 @@ export function initSkillSet(container) {
     
     const subtitle = document.createElement('p');
     subtitle.textContent = '- スキルセット -';
-    subtitle.className = 'scroll-animate scroll-delay-1 font-serif mt-2 text-center text-lg font-bold text-[#704522]';
-
-    const description = document.createElement('p');
-    description.textContent = 'これまでに学んだ技術や、制作に活かしているスキルを紹介します。';
-    description.className = 'scroll-animate scroll-delay-2 mt-4 mb-8 text-center text-sm sm:text-base text-[#704522]';
+    subtitle.className = 'scroll-animate scroll-delay-1 font-serif mt-2 mb-8 text-center text-lg font-bold text-[#704522]';
 
     // ==================================================
     // タブ
@@ -204,7 +200,6 @@ export function initSkillSet(container) {
         card.appendChild(levelLabel);
         card.appendChild(level);
         card.appendChild(line);
-        card.appendChild(description);
 
         return card;
     }
@@ -296,7 +291,6 @@ export function initSkillSet(container) {
     content.appendChild(title);
     content.appendChild(komaImage);
     content.appendChild(subtitle);
-    content.appendChild(description);
     content.appendChild(tabContainer);
     content.appendChild(cardContainer);
 
