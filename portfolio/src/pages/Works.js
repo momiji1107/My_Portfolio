@@ -1,476 +1,458 @@
 import { worksData } from '../datas/worksData.js';
+import { initScrollAnimation } from '../utils/scrollAnimation.js';
 
 export function initWorks(container) {
-  const section = document.createElement('section');
-  section.id = 'works';
-  section.className = 'w-full flex flex-col items-center justify-start bg-cover bg-center bg-no-repeat pb-16';
-  
-  section.style.backgroundImage = `url('${import.meta.env.BASE_URL}img/background/momiji_BackGround.webp')`;
-  section.style.backgroundSize = 'cover';
-  section.style.backgroundPosition = 'center';
-  section.style.backgroundRepeat = 'no-repeat';
-  
-  section.innerHTML = `
-    <div id="works-paper" class="relative w-full max-w-7xl overflow-hidden rounded-sm px-6 pt-10 sm:px-12 md:px-20 lg:px-28">
-      <div class="w-full max-w-3xl mx-auto text-center px-4 mb-12">
-        <h2 class="text-center text-5xl sm:text-6xl font-serif italic font-bold text-[#8b4b20] drop-shadow-sm">
-          Works
-        </h2>
-        <p class="font-serif mt-2 text-center text-lg font-bold text-[#704522]">
-          - 作品一覧 -
-        </p>
-      </div>
-    </div>
-  `;
 
-  // ------------------------------
-  // 作品カルーセル
-  // ------------------------------
-  const worksCarousel = document.createElement('div');
-  worksCarousel.className = 'relative z-10 w-screen';
+    // ========================================
+    // CSSアニメーションの登録
+    // ========================================
 
-  // ------------------------------
-  // カルーセル表示領域
-  // ------------------------------
-  const worksViewport = document.createElement('div');
-  worksViewport.className = 'w-full overflow-x-auto scroll-smooth snap-x snap-mandatory';
+    if (!document.getElementById('works-marquee-style')) {
+        const style = document.createElement('style');
+        style.id = 'works-marquee-style';
 
-  // スクロールバーを非表示
-  worksViewport.style.scrollbarWidth = 'none';
-  worksViewport.style.msOverflowStyle = 'none';
+        style.textContent = `
+            @keyframes works-marquee {
+                from {
+                    transform: translateX(0);
+                }
+                to {
+                    transform: translateX(-50%);
+                }
+            }
 
-  // ------------------------------
-  // カルーセルトラック
-  // ------------------------------
-  const worksContainer = document.createElement('div');
-  worksContainer.className = 'w-max flex gap-6 sm:gap-8 lg:gap-10 px-[6vw]';
+            .works-marquee-track {
+                display: flex;
+                width: max-content;
+                animation-name: works-marquee;
+                animation-timing-function: linear;
+                animation-iteration-count: infinite;
+                will-change: transform;
+            }
 
-  worksData.forEach((work, workIndex) => {
-    const workCard = createWorkCard(work, workIndex);
-    worksContainer.appendChild(workCard);
-  });
+            /* ホバーしてもアニメーションを停止しない */
 
-  worksViewport.appendChild(worksContainer);
+            .works-marquee-group {
+                display: flex;
+                flex-shrink: 0;
+                gap: 12px;
+                padding-right: 12px;
+            }
 
-  // ------------------------------
-  // 左ボタン
-  // ------------------------------
-  const prevButton = document.createElement('button');
-  prevButton.className = 'absolute left-4 sm:left-6 lg:left-8 top-1/2 -translate-y-1/2 z-30 w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center rounded-full bg-[#fffaf0]/95 hover:bg-white text-[#8b4b20] shadow-lg border border-orange-200 transition-all duration-300 hover:scale-110';
-  prevButton.innerHTML = `
-    <span class="text-3xl leading-none">‹</span>
-  `;
-  prevButton.setAttribute('aria-label', '前の作品');
+            /* ========================================
+               画像サイズ
+            ======================================== */
 
-  // ------------------------------
-  // 右ボタン
-  // ------------------------------
-  const nextButton = document.createElement('button');
-  nextButton.className = 'absolute right-4 sm:right-6 lg:right-8 top-1/2 -translate-y-1/2 z-30 w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center rounded-full bg-[#fffaf0]/95 hover:bg-white text-[#8b4b20] shadow-lg border border-orange-200 transition-all duration-300 hover:scale-110';
-  nextButton.innerHTML = `
-    <span class="text-3xl leading-none">›</span>
-  `;
-  nextButton.setAttribute('aria-label', '次の作品');
+            .works-marquee-image {
+                flex: 0 0 calc((100vw - 2rem) / 1.7);
+                aspect-ratio: 16 / 9;
+                overflow: hidden;
+                border-radius: 10px;
+                border: 2px solid rgba(255, 255, 255, 0.9);
+                box-shadow: 0 5px 14px rgba(100, 50, 10, 0.18);
+            }
 
-  // ------------------------------
-  // 作品位置ドット
-  // ------------------------------
-  const positionDots = document.createElement('div');
-  positionDots.className = 'flex items-center justify-center gap-3 mt-7';
+            /* タブレット：2.5枚程度 */
+            @media (min-width: 768px) {
+                .works-marquee-image {
+                    flex-basis: calc((100vw - 3rem) / 2.5);
+                }
+            }
 
-  const positionDotElements = [];
+            /* PC：3枚＋次の画像が少し見える */
+            @media (min-width: 1280px) {
+                .works-marquee-image {
+                    flex-basis: calc((100vw - 3rem) / 3);
+                }
+            }
 
-  worksData.forEach((_, index) => {
-    const dot = document.createElement('button');
+            /* ========================================
+               画像表示
+            ======================================== */
 
-    dot.className = index === 0
-      ? 'w-3 h-3 rounded-full bg-orange-500 shadow-md transition-all duration-300'
-      : 'w-3 h-3 rounded-full bg-orange-300/70 shadow-md transition-all duration-300';
+            .works-marquee-image img {
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center;
+            }
 
-    dot.setAttribute('aria-label', `作品${index + 1}を表示`);
+            /* 動きを減らす設定 */
+            @media (prefers-reduced-motion: reduce) {
+                .works-marquee-track {
+                    animation: none;
+                }
+            }
+        `;
 
-    dot.addEventListener('click', () => {
-      scrollToWork(index);
+        document.head.appendChild(style);
+    }
+
+    // ========================================
+    // セクション
+    // ========================================
+
+    const section = document.createElement('section');
+
+    section.id = 'works';
+
+    section.className = `
+        relative w-full min-h-screen
+        flex flex-col items-center
+        overflow-x-hidden
+        pb-16
+    `;
+
+    // ========================================
+    // Worksタイトル
+    // ========================================
+
+    const titleArea = document.createElement('div');
+
+    titleArea.className = `
+        w-full text-center
+        pt-0 pb-0
+    `;
+
+    titleArea.innerHTML = `
+        <div id="works-paper" class="relative w-full max-w-7xl mx-auto overflow-visible rounded-sm px-6 pt-10 sm:px-12 md:px-20 lg:px-28">
+            <div class="relative scroll-animate w-full max-w-3xl mx-auto text-center px-4 mb-12">
+
+                <h2 class="text-center text-5xl sm:text-6xl font-serif italic font-bold text-[#8b4b20] drop-shadow-sm">
+                    Works
+                </h2>
+
+                <p class="font-serif mt-2 text-center text-lg font-bold text-[#704522]">
+                    - 作品一覧 -
+                </p>
+
+                <img
+                    src="${import.meta.env.BASE_URL}img/profile/koma_mechanic.webp"
+                    alt=""
+                    class="absolute top-10 right-0 w-55 h-55
+                      sm:top-15 sm:-right-5 sm:w-70 sm:h-70
+                      md:top-15 md:right-0 md:w-70 md:h-70
+                      lg:-top-10 lg:-right-20 lg:w-80 lg:h-80
+                      object-contain"
+                >
+
+            </div>
+        </div>
+    `;
+
+    section.appendChild(titleArea);
+
+    // ========================================
+    // 作品一覧
+    // ========================================
+
+    const worksList = document.createElement('div');
+
+    worksList.className = `
+        w-full flex flex-col
+        gap-8 md:gap-10
+    `;
+
+    worksData.forEach((work, index) => {
+
+        const workRow = createWorkRow(work, index);
+
+        worksList.appendChild(workRow);
+
     });
 
-    positionDots.appendChild(dot);
-    positionDotElements.push(dot);
-  });
+    section.appendChild(worksList);
 
-  // ------------------------------
-  // 現在の作品番号
-  // ------------------------------
-  let currentWorkIndex = 0;
+    container.appendChild(section);
 
-  // ------------------------------
-  // 指定した作品へ移動
-  // ------------------------------
-  function scrollToWork(index) {
-    if (index < 0 || index >= worksData.length) {
-      return;
-    }
-
-    const cards = worksContainer.children;
-    const targetCard = cards[index];
-
-    if (!targetCard) {
-      return;
-    }
-
-    worksViewport.scrollTo({
-      left: targetCard.offsetLeft - worksViewport.clientWidth * 0.06,
-      behavior: 'smooth'
-    });
-
-    currentWorkIndex = index;
-    updateNavigation();
-  }
-
-  // ------------------------------
-  // 左ボタン
-  // ------------------------------
-  prevButton.addEventListener('click', () => {
-    if (currentWorkIndex > 0) {
-      scrollToWork(currentWorkIndex - 1);
-    }
-  });
-
-  // ------------------------------
-  // 右ボタン
-  // ------------------------------
-  nextButton.addEventListener('click', () => {
-    if (currentWorkIndex < worksData.length - 1) {
-      scrollToWork(currentWorkIndex + 1);
-    }
-  });
-
-  // ------------------------------
-  // カルーセルの現在位置を更新
-  // ------------------------------
-  function updateNavigation() {
-    // 左ボタン
-    if (currentWorkIndex === 0) {
-      prevButton.classList.add('hidden');
-    } else {
-      prevButton.classList.remove('hidden');
-    }
-
-    // 右ボタン
-    if (currentWorkIndex === worksData.length - 1) {
-      nextButton.classList.add('hidden');
-    } else {
-      nextButton.classList.remove('hidden');
-    }
-
-    // ドット
-    positionDotElements.forEach((dot, index) => {
-      if (index === currentWorkIndex) {
-        dot.className = 'w-3 h-3 rounded-full bg-orange-500 shadow-md transition-all duration-300';
-      } else {
-        dot.className = 'w-3 h-3 rounded-full bg-orange-300/70 shadow-md transition-all duration-300';
-      }
-    });
-  }
-
-  // ------------------------------
-  // スクロール時に現在位置を判定
-  // ------------------------------
-  let scrollTimer;
-
-  worksViewport.addEventListener('scroll', () => {
-    clearTimeout(scrollTimer);
-
-    scrollTimer = setTimeout(() => {
-      const cards = Array.from(worksContainer.children);
-
-      if (cards.length === 0) {
-        return;
-      }
-
-      const viewportCenter = worksViewport.scrollLeft + worksViewport.clientWidth / 2;
-
-      let closestIndex = 0;
-      let closestDistance = Infinity;
-
-      cards.forEach((card, index) => {
-        const cardCenter = card.offsetLeft + card.offsetWidth / 2;
-        const distance = Math.abs(viewportCenter - cardCenter);
-
-        if (distance < closestDistance) {
-          closestDistance = distance;
-          closestIndex = index;
-        }
-      });
-
-      currentWorkIndex = closestIndex;
-      updateNavigation();
-    }, 100);
-  });
-
-  // ------------------------------
-  // カルーセルを追加
-  // ------------------------------
-  worksCarousel.appendChild(prevButton);
-  worksCarousel.appendChild(worksViewport);
-  worksCarousel.appendChild(nextButton);
-  worksCarousel.appendChild(positionDots);
-
-  // ------------------------------
-  // sectionにカルーセルを追加
-  // ------------------------------
-  section.appendChild(worksCarousel);
-
-  // 初期状態
-  updateNavigation();
-
-  container.appendChild(section);
+    initScrollAnimation(section);
 }
 
 
 // ======================================================
-// 作品カード生成
+// 作品1行分の生成
 // ======================================================
-function createWorkCard(work, workIndex) {
-    const card = document.createElement('article');
-    card.className = 'relative w-[88vw] sm:w-[86vw] lg:w-[84vw] h-auto shrink-0 snap-center bg-white/90 rounded-3xl shadow-[0_10px_35px_rgba(80,40,10,0.25)] border border-orange-200 overflow-hidden';
 
-    // ------------------------------
-    // 作品番号・タイトル
-    // ------------------------------
-    const workHeader = document.createElement('div');
-    workHeader.className = 'absolute top-4 left-4 z-20 flex items-center gap-0 sm:gap-3 max-w-[calc(100%-2rem)]';
+function createWorkRow(work, workIndex) {
 
-    // 作品番号
-    const number = document.createElement('div');
-    number.className = 'shrink-0 w-20 h-20 sm:w-22 sm:h-22 lg:w-25 lg:h-25 flex items-center justify-center bg-center bg-contain bg-no-repeat drop-shadow-md';
-    number.style.backgroundImage = `url('${import.meta.env.BASE_URL}img/icon/momiji.png')`;
+    const row = document.createElement('article');
 
-    const numberText = document.createElement('span');
-    numberText.className = 'text-white font-bold text-2xl sm:text-3xl lg:text-4xl drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]';
-    numberText.textContent = String(worksData.length - workIndex).padStart(2, '0');
+    row.className = `
+        relative w-full
+        flex flex-col
+        gap-3
+    `;
 
-    number.appendChild(numberText);
+    // ========================================
+    // 作品ヘッダー
+    // ========================================
 
+    const header = document.createElement('div');
+
+    header.className = `
+        scroll-animate
+        w-full
+        px-5 md:px-8
+        flex flex-col lg:flex-row
+        items-start lg:items-center
+        gap-x-3 gap-y-2
+    `;
+
+    // ----------------------------------------
+    // もみじアイコンと作品タイトルの背景
+    // ----------------------------------------
+
+    const titleBackground = document.createElement('div');
+
+    titleBackground.className = `
+        relative
+        flex items-center
+        gap-3
+        px-3 py-2
+        shrink-0
+        rounded-l-lg
+    `;
+
+    // 左側は白く、右側に向かって透明になる
+    titleBackground.style.background = `
+        linear-gradient(
+            to right,
+            rgba(255, 255, 255, 0.82) 0%,
+            rgba(255, 255, 255, 0.82) 65%,
+            rgba(255, 255, 255, 0) 100%
+        )
+    `;
+
+    // ----------------------------------------
+    // もみじアイコン
+    // ----------------------------------------
+
+    const maple = document.createElement('img');
+
+    maple.src = `${import.meta.env.BASE_URL}img/icon/momiji.png`;
+
+    maple.alt = '';
+
+    maple.className = `
+        w-9 h-9 sm:w-11 sm:h-11
+        object-contain
+        shrink-0
+    `;
+
+    titleBackground.appendChild(maple);
+
+    // ----------------------------------------
     // 作品タイトル
-    const titleLabel = document.createElement('div');
-    titleLabel.className = 'min-w-0 max-w-full px-4 py-2 rounded-xl bg-[#000000]/40 shadow-lg';
+    // ----------------------------------------
 
-    const titleText = document.createElement('h3');
-    titleText.className = 'text-white font-bold text-2xl sm:text-3xl lg:text-4xl leading-snug drop-shadow-md break-words';
-    titleText.textContent = work.title;
+    const title = document.createElement('h3');
 
-    titleLabel.appendChild(titleText);
+    title.className = `
+        text-2xl sm:text-3xl lg:text-4xl
+        font-bold
+        text-[#75401f]
+        whitespace-nowrap
+    `;
 
-    // ヘッダーに追加
-    workHeader.appendChild(number);
-    workHeader.appendChild(titleLabel);
+    title.textContent = work.title;
 
-    card.appendChild(workHeader);
+    titleBackground.appendChild(title);
 
-    // ------------------------------
-    // カード内部
-    // ------------------------------
-    const cardContent = document.createElement('div');
-    cardContent.className = 'flex flex-col h-full';
+    // ヘッダーにタイトルグループを追加
+    header.appendChild(titleBackground);
 
-    // ==================================================
-    // 左側：画像スライド
-    // ==================================================
-    const imageArea = document.createElement('div');
-    imageArea.className = 'relative w-full aspect-[16/9] self-start bg-stone-900 overflow-hidden shrink-0';
+    // ----------------------------------------
+    // ジャンルタグ
+    // ----------------------------------------
 
-    const image = document.createElement('img');
-    image.className = 'absolute inset-0 w-full h-full object-contain transition-opacity duration-700';
+    const tagsArea = document.createElement('div');
 
-    let currentImageIndex = 0;
+    tagsArea.className = `
+        flex flex-wrap
+        items-center
+        gap-2
+        ml-0 lg:ml-1
+    `;
 
-    image.src = `${import.meta.env.BASE_URL}${work.images[currentImageIndex]}`;
+    (work.tags || []).forEach(tag => {
 
-    imageArea.appendChild(image);
-
-    // ------------------------------
-    // 画像の暗幕
-    // ------------------------------
-    const imageOverlay = document.createElement('div');
-    imageOverlay.className = 'absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none';
-
-    imageArea.appendChild(imageOverlay);
-
-    // ------------------------------
-    // 画像切り替えドット
-    // ------------------------------
-    const dots = document.createElement('div');
-    dots.className = 'absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-3 z-10';
-
-    const dotElements = [];
-
-    work.images.forEach((_, index) => {
-        const dot = document.createElement('button');
-
-        dot.className = index === 0
-            ? 'w-3 h-3 rounded-full bg-orange-500 border-2 border-white shadow-md transition-all duration-300'
-            : 'w-3 h-3 rounded-full bg-white/70 border-2 border-white shadow-md transition-all duration-300';
-
-        dot.setAttribute('aria-label', `画像${index + 1}を表示`);
-
-        dot.addEventListener('click', () => {
-            currentImageIndex = index;
-            changeImage();
-        });
-
-        dots.appendChild(dot);
-        dotElements.push(dot);
-    });
-
-    imageArea.appendChild(dots);
-
-    // ------------------------------
-    // 画像切り替え処理
-    // ------------------------------
-    function changeImage() {
-        image.style.opacity = '0';
-
-        setTimeout(() => {
-            image.src = `${import.meta.env.BASE_URL}${work.images[currentImageIndex]}`;
-
-            image.onload = () => {
-                image.style.opacity = '1';
-            };
-
-            dotElements.forEach((dot, index) => {
-                if (index === currentImageIndex) {
-                    dot.className = 'w-3 h-3 rounded-full bg-orange-500 border-2 border-white shadow-md transition-all duration-300';
-                } else {
-                    dot.className = 'w-3 h-3 rounded-full bg-white/70 border-2 border-white shadow-md transition-all duration-300';
-                }
-            });
-        }, 300);
-    }
-
-    // ------------------------------
-    // 3秒ごとに画像を変更
-    // ------------------------------
-    if (work.images.length > 1) {
-        setInterval(() => {
-            currentImageIndex = (currentImageIndex + 1) % work.images.length;
-            changeImage();
-        }, 3000);
-    }
-
-    // ==================================================
-    // 右側：作品情報
-    // ==================================================
-    const infoArea = document.createElement('div');
-    infoArea.className = 'relative w-full h-full p-7 sm:p-9 lg:p-12 bg-[#fffaf0] flex flex-col';
-
-    // 紙のような装飾
-    const paperDecoration = document.createElement('div');
-    paperDecoration.className = 'absolute inset-3 border border-orange-200/70 rounded-2xl pointer-events-none';
-
-    infoArea.appendChild(paperDecoration);
-
-    // ------------------------------
-    // 作品タグ
-    // ------------------------------
-    if (work.tags && work.tags.length > 0) {
-      const tagsArea = document.createElement('div');
-      tagsArea.className = 'relative flex flex-wrap items-center gap-2 mb-5';
-
-      work.tags.forEach(tag => {
         const tagElement = document.createElement('span');
-        tagElement.className = 'px-3 py-1 rounded-full bg-orange-100 border border-orange-300 text-orange-700 text-xs sm:text-sm font-bold whitespace-nowrap';
+
+        tagElement.className = `
+            px-3 py-1
+            rounded-full
+            bg-[#ffffff]
+            text-[#a65a26]
+            text-sm sm:text-lg
+            font-bold
+            whitespace-nowrap
+        `;
+
         tagElement.textContent = tag;
 
         tagsArea.appendChild(tagElement);
+
+    });
+
+    header.appendChild(tagsArea);
+
+    // ----------------------------------------
+    // タイトルとボタンの間の余白
+    // ----------------------------------------
+
+    const spacer = document.createElement('div');
+
+    spacer.className = 'hidden lg:block flex-1';
+
+    header.appendChild(spacer);
+
+    // ----------------------------------------
+    // 詳しく見るボタン
+    // ----------------------------------------
+
+    const detailButton = document.createElement('a');
+
+    detailButton.className = `
+        shrink-0
+        px-4 py-2
+        rounded-full
+        bg-[#ed7935]
+        hover:bg-[#d96120]
+        text-white
+        text-sm sm:text-lg
+        font-bold
+        shadow-md
+        transition-all duration-300
+        hover:-translate-y-0.5
+    `;
+
+    detailButton.textContent = '詳しく見る →';
+
+    if (work.detailUrl) {
+
+      // GitHub Pagesでも正しく動作するようにBASE_URLを付ける
+      detailButton.href = `${import.meta.env.BASE_URL}${work.detailUrl}`;
+
+      // 新しいタブで開く
+      detailButton.target = '_blank';
+
+      // セキュリティ対策
+      detailButton.rel = 'noopener noreferrer';
+
+    } else {
+
+      detailButton.href = '#';
+
+      detailButton.addEventListener('click', event => {
+          event.preventDefault();
+          console.warn(`${work.title}: detailUrl が設定されていません。`);
       });
 
-      infoArea.appendChild(tagsArea);
     }
 
-    // ------------------------------
-    // 基本情報
-    // ------------------------------
-    const information = document.createElement('div');
-    information.className = 'relative flex flex-col gap-3';
+    header.appendChild(detailButton);
 
-    // 制作期間
-    information.appendChild(
-        createInfoRow('制作期間', work.period)
-    );
+    row.appendChild(header);
 
-    // 制作人数
-    information.appendChild(
-        createInfoRow('制作人数', work.members)
-    );
+    // ========================================
+    // 画像カルーセル
+    // ========================================
 
-    // 担当箇所
-    information.appendChild(
-        createInfoRow('担当箇所', work.roles)
-    );
+    const viewport = document.createElement('div');
 
-    infoArea.appendChild(information);
+    viewport.className = `
+        works-marquee
+        relative w-full
+        overflow-hidden
+    `;
 
-    // ------------------------------
-    // 説明文
-    // ------------------------------
-    const descriptionLine = document.createElement('div');
-    descriptionLine.className = 'w-full h-px bg-stone-300/70 mb-5';
+    // ----------------------------------------
+    // 画像トラック
+    // ----------------------------------------
 
-    infoArea.appendChild(descriptionLine);
+    const track = document.createElement('div');
 
-    const workDescription = document.createElement('p');
-    workDescription.className = 'relative text-sm mb-5 sm:text-base text-stone-700 leading-8';
-    workDescription.textContent = work.description;
+    track.className = 'works-marquee-track';
 
-    infoArea.appendChild(workDescription);
+    // 画像が少ない作品でも画面を埋められるようにする
+    const loopImages = [...(work.images || [])];
 
-    // ------------------------------
-    // GitHubボタン
-    // ------------------------------
-    if (work.github) {
-      const githubButton = document.createElement('a');
-      githubButton.href = work.github;
-      githubButton.target = '_blank';
-      githubButton.rel = 'noopener noreferrer';
-      githubButton.className = 'relative w-[200px] mt-auto mx-auto lg:mx-0 px-7 py-3.5 flex items-center justify-center gap-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-lg shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300';
-
-      githubButton.innerHTML = `
-        <span>GitHub</span>
-        <span class="text-xl">▶</span>
-      `;
-
-      infoArea.appendChild(githubButton);
+    if (loopImages.length === 0) {
+        row.appendChild(viewport);
+        return row;
     }
 
-    // ------------------------------
-    // カードに追加
-    // ------------------------------
-    cardContent.appendChild(imageArea);
-    cardContent.appendChild(infoArea);
+    while (loopImages.length < 10) {
+        loopImages.push(...work.images);
+    }
 
-    card.appendChild(cardContent);
+    // ----------------------------------------
+    // 画像グループ生成
+    // ----------------------------------------
 
-    return card;
-}
+    function createImageGroup(isDuplicate = false) {
 
+        const group = document.createElement('div');
 
-// ======================================================
-// 情報1行を生成
-// ======================================================
-function createInfoRow(label, value) {
-    const row = document.createElement('div');
-    row.className = 'grid grid-cols-[90px_1fr] sm:grid-cols-[100px_1fr] items-start gap-2 py-2 border-b border-dashed border-stone-300 last:border-b-0';
+        group.className = 'works-marquee-group';
 
-    const labelElement = document.createElement('span');
-    labelElement.className = 'font-bold text-stone-700 text-sm sm:text-base';
-    labelElement.textContent = label;
+        if (isDuplicate) {
+            group.setAttribute('aria-hidden', 'true');
+        }
 
-    const valueElement = document.createElement('span');
-    valueElement.className = 'text-stone-700 text-sm sm:text-base leading-6';
-    valueElement.textContent = value;
+        loopImages.forEach((imagePath, index) => {
 
-    row.appendChild(labelElement);
-    row.appendChild(valueElement);
+            const imageFrame = document.createElement('div');
+
+            imageFrame.className = 'works-marquee-image';
+
+            const image = document.createElement('img');
+
+            image.src = `${import.meta.env.BASE_URL}${imagePath}`;
+
+            image.alt = isDuplicate
+                ? ''
+                : `${work.title} の作品画像 ${index + 1}`;
+
+            image.loading = 'lazy';
+            image.draggable = false;
+
+            imageFrame.appendChild(image);
+
+            group.appendChild(imageFrame);
+
+        });
+
+        return group;
+    }
+
+    // ----------------------------------------
+    // 同じ画像グループを2つ配置
+    // ----------------------------------------
+
+    const firstGroup = createImageGroup();
+
+    const secondGroup = createImageGroup(true);
+
+    track.appendChild(firstGroup);
+    track.appendChild(secondGroup);
+
+    // ----------------------------------------
+    // スクロール速度と方向
+    // ----------------------------------------
+
+    track.style.animationDuration =
+        `${40 + (workIndex % 3) * 8}s`;
+
+    // 作品ごとにスクロール方向を交互にする
+    if (workIndex % 2 === 1) {
+        track.style.animationDirection = 'reverse';
+    }
+
+    viewport.appendChild(track);
+
+    row.appendChild(viewport);
 
     return row;
 }

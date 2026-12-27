@@ -7,14 +7,32 @@ export const skillCategories = [
             {
                 name: 'C#(Unity)',
                 icon: `${import.meta.env.BASE_URL}img/icon/csharp.png`,
-                level: 4,
+                level: 5,
                 description: 'Unityでのゲーム制作に使用しています。'
             },
             {
                 name: 'Java',
                 icon: `${import.meta.env.BASE_URL}img/icon/java.png`,
-                level: 2,
+                level: 4,
                 description: '授業でのJavaの学習を通して、オブジェクト指向の基礎を学びました。'
+            },
+            {
+                name: 'C',
+                icon: `${import.meta.env.BASE_URL}img/icon/c.png`,
+                level: 4,
+                description: '授業でのC言語の学習を通して、プログラミングの基礎を学びました。'
+            },
+            {
+                name: 'C++',
+                icon: `${import.meta.env.BASE_URL}img/icon/c++.jpeg`,
+                level: 4,
+                description: '授業を通して、C++の基礎を学んでいます。'
+            },
+            {
+                name: 'Assembly',
+                icon: `${import.meta.env.BASE_URL}img/icon/assembly.jpg`,
+                level: 3,
+                description: '授業での学習を通じて、アセンブリ言語の基礎を学びました。'
             },
             {
                 name: 'HTML',
@@ -29,28 +47,10 @@ export const skillCategories = [
                 description: 'Tailwind CSSなどを使用して、Webページのデザインを制作しています。'
             },
             {
-                name: 'C',
-                icon: `${import.meta.env.BASE_URL}img/icon/c.png`,
-                level: 2,
-                description: '授業でのC言語の学習を通して、プログラミングの基礎を学びました。'
-            },
-            {
-                name: 'C++',
-                icon: `${import.meta.env.BASE_URL}img/icon/c++.jpeg`,
-                level: 2,
-                description: '授業を通して、C++の基礎を学んでいます。'
-            },
-            {
                 name: 'JavaScript',
                 icon: `${import.meta.env.BASE_URL}img/icon/javascript.png`,
                 level: 1,
                 description: 'Webページのインタラクティブな機能を実装するために使用しています。'
-            },
-            {
-                name: 'Assembly',
-                icon: `${import.meta.env.BASE_URL}img/icon/assembly.jpg`,
-                level: 1,
-                description: '授業での学習を通じて、アセンブリ言語の基礎を学びました。'
             }
         ]
     },
@@ -63,26 +63,26 @@ export const skillCategories = [
             {
                 name: 'Unity',
                 icon: `${import.meta.env.BASE_URL}img/icon/unity.png`,
-                level: 4,
+                level: 5,
                 description: 'ゲーム制作サークルでのチーム開発を中心に使用しています。'
             },
             {
                 name: 'ibis Paint',
                 icon: `${import.meta.env.BASE_URL}img/icon/ibispaint.png`,
-                level: 4,
+                level: 5,
                 description: 'イラスト制作や画像処理に使用しています。'
-            },
-            {
-                name: 'Blender',
-                icon: `${import.meta.env.BASE_URL}img/icon/blender.png`,
-                level: 2,
-                description: 'ゲーム制作に必要な3Dモデルや素材の制作に使用しています。'
             },
             {
                 name: 'Canva',
                 icon: `${import.meta.env.BASE_URL}img/icon/canva.png`,
-                level: 2,
+                level: 4,
                 description: 'UIデザインや企画書の作成に使用しています。'
+            },
+            {
+                name: 'Blender',
+                icon: `${import.meta.env.BASE_URL}img/icon/blender.png`,
+                level: 3,
+                description: 'ゲーム制作に必要な3Dモデルや素材の制作に使用しています。'
             }
         ]
     },
@@ -101,8 +101,8 @@ export const skillCategories = [
             {
                 name: 'VS Code',
                 icon: `${import.meta.env.BASE_URL}img/icon/vscode.png`,
-                level: 3,
-                description: 'JavaやJavaScriptなどを用いた開発に使用しています。'
+                level: 4,
+                description: 'ポートフォリオサイトやシステム開発に使用しています。'
             },
             {
                 name: 'Visual Studio',
@@ -133,14 +133,20 @@ export const skillCategories = [
             {
                 name: 'Notion',
                 icon: `${import.meta.env.BASE_URL}img/icon/notion.png`,
-                level: 3,
+                level: 4,
                 description: 'プログラミング知識のまとめや、制作のタスク管理などに使用しています。'
             },
             {
                 name: 'HackMD',
                 icon: `${import.meta.env.BASE_URL}img/icon/hackmd.png`,
-                level: 3,
+                level: 4,
                 description: 'チーム開発での議事録制作などに使用しています。'
+            },
+            {
+                name: 'Google Sheets',
+                icon: `${import.meta.env.BASE_URL}img/icon/googlesheets.png`,
+                level: 4,
+                description: 'パラメータやデータの整理、タスクの管理などに使用しています。'
             }
         ]
     }

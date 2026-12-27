@@ -1,22 +1,18 @@
 import { skillCategories } from '../datas/skillData.js';
 import { skillLevels } from './SkillLevel.js';
+import { initScrollAnimation } from '../utils/scrollAnimation.js';
 
 export function initSkillSet(container) {
     const section = document.createElement('section');
     section.id = 'skillset';
-    section.className = 'w-full min-h-screen flex items-center justify-center bg-cover bg-center bg-no-repeat py-16 px-4 sm:px-6 lg:px-10';
-
-    section.style.backgroundImage = `url('${import.meta.env.BASE_URL}img/background/momiji_BackGround.webp')`;
-    section.style.backgroundSize = 'cover';
-    section.style.backgroundPosition = 'center';
-    section.style.backgroundRepeat = 'no-repeat';
+    section.className = 'relative overflow-visible w-full min-h-screen flex items-center justify-center bg-cover bg-center bg-no-repeat py-5 px-4 sm:px-6 lg:px-10';
 
     // ==================================================
     // コンテンツ全体
     // ==================================================
 
     const content = document.createElement('div');
-    content.className = 'w-full max-w-7xl';
+    content.className = 'relative w-full max-w-7xl';
 
     // ==================================================
     // タイトル
@@ -24,22 +20,67 @@ export function initSkillSet(container) {
 
     const title = document.createElement('h2');
     title.textContent = 'Skill Set';
-    title.className = 'text-center text-5xl sm:text-6xl font-serif italic font-bold text-[#8b4b20] drop-shadow-sm';
 
+    title.className = `
+        scroll-animate
+        text-center
+        text-5xl sm:text-6xl
+        font-serif italic font-bold
+        text-[#8b4b20]
+        drop-shadow-sm
+    `;
+
+    // ==================================================
+    // 画像
+    // ==================================================
+
+    const komaImage = document.createElement('img');
+
+    komaImage.src = `${import.meta.env.BASE_URL}img/profile/koma_chef.webp`;
+    komaImage.alt = '';
+
+    komaImage.className = `absolute scroll-animate -z-1 object-contain pointer-events-none
+        w-65 h-65
+        sm:w-75 sm:h-75
+        lg:w-90 lg:h-90
+    `;
+
+    // 画面サイズごとの画像位置調整
+    function updateKomaPosition() {
+
+        if (window.innerWidth < 640) {
+            // スマートフォン
+            komaImage.style.top = '-100px';
+            komaImage.style.left = 'calc(50% - 300px)';
+
+        } else if (window.innerWidth < 1024) {
+            // タブレット
+            komaImage.style.top = '-60px';
+            komaImage.style.left = 'calc(50% - 400px)';
+
+        } else {
+            // PC
+            komaImage.style.top = '-30px';
+            komaImage.style.left = 'calc(50% - 550px)';
+        }
+    }
+
+    // 初期表示時に位置を設定
+    updateKomaPosition();
+
+    // 画面サイズ変更時にも位置を更新
+    window.addEventListener('resize', updateKomaPosition);
+    
     const subtitle = document.createElement('p');
     subtitle.textContent = '- スキルセット -';
-    subtitle.className = 'font-serif mt-2 text-center text-lg font-bold text-[#704522]';
-
-    const description = document.createElement('p');
-    description.textContent = 'これまでに学んだ技術や、制作に活かしているスキルを紹介します。';
-    description.className = 'mt-4 mb-8 text-center text-sm sm:text-base text-[#704522]';
+    subtitle.className = 'scroll-animate scroll-delay-1 font-serif mt-2 mb-8 text-center text-lg font-bold text-[#704522]';
 
     // ==================================================
     // タブ
     // ==================================================
 
     const tabContainer = document.createElement('div');
-    tabContainer.className = 'w-full flex flex-wrap justify-center gap-2 mb-6';
+    tabContainer.className = 'scroll-animate scroll-delay-3 w-full flex flex-wrap justify-center gap-2 mb-6';
 
     // ==================================================
     // スキルカード表示エリア
@@ -89,9 +130,9 @@ export function initSkillSet(container) {
     // スキルカードを作成
     // ==================================================
 
-    function createSkillCard(skill) {
+    function createSkillCard(skill, index) {
         const card = document.createElement('div');
-        card.className = 'group relative w-full min-h-[250px] bg-[#fffaf0]/95 border border-[#d8c19c] rounded-xl shadow-md overflow-hidden p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl';
+        card.className = `scroll-animate ${index % 3 === 0 ? 'scroll-delay-1' : index % 3 === 1 ? 'scroll-delay-2' : 'scroll-delay-3'} group relative w-full min-h-[250px] bg-[#fffaf0]/95 border border-[#d8c19c] rounded-xl shadow-md overflow-hidden p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl`;
 
         // --------------------------------------------------
         // アイコン
@@ -159,7 +200,6 @@ export function initSkillSet(container) {
         card.appendChild(levelLabel);
         card.appendChild(level);
         card.appendChild(line);
-        card.appendChild(description);
 
         return card;
     }
@@ -182,7 +222,7 @@ export function initSkillSet(container) {
         // ----------------------------------------------
 
         const categoryTitle = document.createElement('div');
-        categoryTitle.className = 'flex items-center justify-center gap-3 mb-5';
+        categoryTitle.className = 'scroll-animate flex items-center justify-center gap-3 mb-5';
 
         const categoryIcon = document.createElement('span');
         categoryIcon.textContent = category.icon;
@@ -204,11 +244,14 @@ export function initSkillSet(container) {
         const grid = document.createElement('div');
         grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5';
 
-        category.skills.forEach((skill) => {
-            grid.appendChild(createSkillCard(skill));
+        category.skills.forEach((skill, index) => {
+            grid.appendChild(createSkillCard(skill, index));
         });
 
         cardContainer.appendChild(grid);
+
+        // 新しく生成した要素にもスクロールアニメーションを適用
+        initScrollAnimation(cardContainer);
     }
 
     // ==================================================
@@ -246,8 +289,8 @@ export function initSkillSet(container) {
     // ==================================================
 
     content.appendChild(title);
+    content.appendChild(komaImage);
     content.appendChild(subtitle);
-    content.appendChild(description);
     content.appendChild(tabContainer);
     content.appendChild(cardContainer);
 
@@ -260,4 +303,7 @@ export function initSkillSet(container) {
 
     renderTabs();
     renderCards();
+
+    // タイトル・説明文・タブにもスクロールアニメーションを適用
+    initScrollAnimation(section);
 }

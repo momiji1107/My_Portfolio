@@ -1,17 +1,24 @@
 export const newsList = [
     {
+        date: '2026.12.27',
+        type: 'update',
+        title: 'ポートフォリオサイトのデザインをリニューアルしました。',
+        description: '・キャラクター画像の追加\n・作品一覧の構成を変更\n・スキルセットの各レベルを微調整 など',
+        url: ''
+    },
+    {
         date: '2026.11.07',
         type: 'update',
         title: '「作品一覧」に「深隧 -Shinzui- リメイク」を追加しました。',
         description: '',
-        url: ''
+        url: '#works'
     },
     {
         date: '2026.09.27',
         type: 'update',
         title: '「作品一覧」に「Voxel Editor」を追加しました。',
         description: '',
-        url: ''
+        url: '#works'
     },
     {
         date: '2026.09.03',

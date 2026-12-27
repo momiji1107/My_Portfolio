@@ -27,7 +27,7 @@ export function initHeader() {
         </div>
 
         <!-- ナビゲーションリンク -->
-        <nav class="hidden md:flex items-center gap-8">
+        <nav class="hidden lg:flex items-center gap-8">
           <a href="#top" class="nav-link text-sm font-medium text-white hover:font-bold transition-colors relative py-2" data-page="top">
             トップ
           </a>
@@ -54,7 +54,7 @@ export function initHeader() {
         <!-- アクションボタン -->
         <div class="flex items-center gap-4">
           <!-- モバイルメニュー開閉ボタン -->
-          <button id="mobile-menu-btn" class="rounded-lg p-2 text-white hover:bg-black/50 hover:backdrop-blur-md hover:rounded-2xl md:hidden" aria-label="メニューを開閉" aria-expanded="false">
+          <button id="mobile-menu-btn" class="rounded-lg p-2 text-white hover:bg-black/50 hover:backdrop-blur-md hover:rounded-2xl lg:hidden" aria-label="メニューを開閉" aria-expanded="false">
             <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path id="menu-icon-path" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
@@ -63,7 +63,7 @@ export function initHeader() {
       </div>
 
       <!-- モバイルナビゲーションメニュー -->
-      <div id="mobile-menu" class="hidden md:hidden border-t border-neutral-200/80 bg-orange/20 px-4 py-3 space-y-1">
+      <div id="mobile-menu" class="hidden sm:hidden border-t border-neutral-200/80 bg-orange/20 px-4 py-3 space-y-1">
         <a href="#top" class="block rounded-lg px-3 py-2.5 text-base font-medium text-white hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white" data-page="top">トップ</a>
         <a href="#profile" class="block rounded-lg px-3 py-2.5 text-base font-medium text-white hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white" data-page="profile">プロフィール</a>
         <a href="#news" class="block rounded-lg px-3 py-2.5 text-base font-medium text-white hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white" data-page="news">おしらせ</a>
