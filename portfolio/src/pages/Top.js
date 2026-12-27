@@ -6,7 +6,7 @@ export function initTop(container) {
   section.className = `
     relative w-full
     flex flex-col items-start justify-center
-    pt-32 px-4 text-center pl-10 lg:pl-40 lg:pt-0
+    pt-32 px-4 text-center pl-10 md:pl-40 md:pt-0
   `;
 
   section.innerHTML = `
@@ -26,13 +26,13 @@ export function initTop(container) {
     <!-- タイトル・キャッチコピー -->
     <div class="relative z-10 flex flex-col items-center text-center">
 
-      <h2 class="text-5xl sm:text-6xl lg:text-7xl
-      font-serif font-bold tracking-tight mb-1 text-white"
+      <h2 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl
+      font-serif font-bold tracking-tight mb-0 md:mb-1 text-white"
       style="text-shadow: 3px 3px 6px rgba(0,0,0,1);">
         もみじ
       </h2>
 
-      <p class="text-xl sm:text-2xl font-serif font-bold text-white"
+      <p class="text-md sm:text-lg md:text-2xl font-serif font-bold text-white"
       style="text-shadow: 3px 3px 6px rgba(0,0,0,1);">
         Game Creater
       </p>

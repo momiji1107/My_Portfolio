@@ -13,6 +13,7 @@ export const worksData = [
             'img/works/shinzuiremake5.png'
         ],
         tags: ['3D', 'ホラー', 'アドベンチャー', 'ランダムマップ'],
+        detailUrl: '/works/shinzuiremake.html',
         github: ''
     },
 
@@ -30,6 +31,7 @@ export const worksData = [
             'img/works/voxeleditor5.png'
         ],
         tags: ['Unity', 'エディター', 'ボクセル'],
+        detailUrl: '/works/voxeleditor.html',
         github: 'https://github.com/momiji1107/VoxelEditor'
     },
     
@@ -46,6 +48,7 @@ export const worksData = [
             'img/works/slimehero4.png'
         ],
         tags: ['2D', 'シューティング', 'ローグライク'],
+        detailUrl: '/works/slimehero.html',
         github: 'https://github.com/momiji1107/Minge2026Spring_Team2'
     },
 
@@ -63,6 +66,7 @@ export const worksData = [
             'img/works/shinzui5.png'
         ],
         tags: ['3D', 'ホラー', 'FPS', 'ランダムマップ'],
+        detailUrl: '/works/shinzui.html',
         github: 'https://github.com/PandD-Aizu/Minge2025Summer_Team3'
     },
 
@@ -80,6 +84,7 @@ export const worksData = [
             'img/works/puzzleknights5.png'
         ],
         tags: ['タワーディフェンス', 'パズル', 'ダークファンタジー'],
+        detailUrl: '/works/puzzleknights.html',
         github: 'https://github.com/PandD-Aizu/Minge2025Spring_Team1'
     },
 
@@ -99,6 +104,7 @@ export const worksData = [
             'img/works/lostofmusic7.png'
         ],
         tags: ['2D', 'アクション', 'アドベンチャー'],
+        detailUrl: '/works/lostofmusic.html',
         github: 'https://github.com/PandD-Aizu/Minge2024Summer_Team5'
     }
 ];
