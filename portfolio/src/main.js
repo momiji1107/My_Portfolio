@@ -11,6 +11,9 @@ import { initSkillSet } from './pages/SkillSet.js'
 import { initMindSet } from './pages/MindSet.js'
 import { initContact } from './pages/Contact.js'
 
+// PawStampの初期化関数をインポート
+import { initPawStamp } from './utils/PawStamp.js';
+
 document.addEventListener('DOMContentLoaded', () => {
   const app = document.querySelector('#app');
   if (!app) return;
@@ -39,4 +42,7 @@ app.appendChild(main);
 
   // 共通ヘッダーの挿入
   initHeader();
+
+  // PawStampの初期化
+  initPawStamp();
 });

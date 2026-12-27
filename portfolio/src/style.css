@@ -10,7 +10,7 @@
 html,
 body,
 * {
-    cursor: url("/My_Portfolio/img/icon/pawpads.png") 16 5, auto !important;
+    cursor: url("/My_Portfolio/img/icon/pawpad.png") 16 5, auto !important;
 }
 
 /* ========================================
@@ -74,4 +74,63 @@ main::before {
     transform: none;
     transition: none;
   }
+}
+
+/* ========================================
+   クリック時の足跡スタンプアニメーション
+======================================== */
+
+
+.paw-stamp {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+
+    z-index: 10;
+
+    /* クリック位置を肉球の中心にする */
+    transform: translate(-50%, -50%) rotate(var(--rotation));
+
+    animation: paw-stamp-animation 2.5s ease-out forwards;
+}
+
+@keyframes paw-stamp-animation {
+    0% {
+        opacity: 0;
+        scale: 1.5;
+    }
+
+    15% {
+        opacity: 1;
+        scale: 0.85;
+    }
+
+    25% {
+        scale: 1.1;
+    }
+
+    35% {
+        scale: 1;
+    }
+
+    75% {
+        opacity: 1;
+        scale: 1;
+    }
+
+    100% {
+        opacity: 0;
+        scale: 0.9;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .paw-stamp {
+        animation: none;
+        opacity: 1;
+    }
 }

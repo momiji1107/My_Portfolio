@@ -1,4 +1,4 @@
-// src/utils/scrollAnimation.js
+// スクロールアクションに合わせて要素を表示するためのユーティリティ関数
 
 let observer = null;
 
