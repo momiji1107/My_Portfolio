@@ -20,7 +20,7 @@ export function initTop(container) {
     <!-- バージョン表記 -->
     <p class="absolute top-1 left-6 text-lg font-serif font-bold text-white z-10"
     style="text-shadow: 2px 2px 4px rgba(0,0,0,1);">
-      ver. 1.0.0
+      ver. 2.0.0
     </p>
 
     <!-- タイトル・キャッチコピー -->

@@ -87,9 +87,7 @@ export function initNews(container) {
               <!-- 説明 -->
               ${news.description ?
                 `
-                <p class="mt-2 text-gray-600 min-w-0">
-                  ${news.description}
-                </p>
+                <p class="mt-2 text-gray-600 min-w-0 whitespace-pre-line">${news.description}</p>
                 `
                 : ''
               }
