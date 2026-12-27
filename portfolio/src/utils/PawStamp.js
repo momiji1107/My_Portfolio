@@ -1,4 +1,3 @@
-
 export function initPawStamp() {
     document.addEventListener('click', (event) => {
         const stamp = document.createElement('img');

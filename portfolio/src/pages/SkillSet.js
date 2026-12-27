@@ -1,4 +1,3 @@
-
 import { skillCategories } from '../datas/skillData.js';
 import { skillLevels } from './SkillLevel.js';
 import { initScrollAnimation } from '../utils/scrollAnimation.js';
@@ -6,14 +5,14 @@ import { initScrollAnimation } from '../utils/scrollAnimation.js';
 export function initSkillSet(container) {
     const section = document.createElement('section');
     section.id = 'skillset';
-    section.className = 'w-full min-h-screen flex items-center justify-center bg-cover bg-center bg-no-repeat py-16 px-4 sm:px-6 lg:px-10';
+    section.className = 'relative overflow-visible w-full min-h-screen flex items-center justify-center bg-cover bg-center bg-no-repeat py-16 px-4 sm:px-6 lg:px-10';
 
     // ==================================================
     // コンテンツ全体
     // ==================================================
 
     const content = document.createElement('div');
-    content.className = 'w-full max-w-7xl';
+    content.className = 'relative w-full max-w-7xl';
 
     // ==================================================
     // タイトル
@@ -21,8 +20,57 @@ export function initSkillSet(container) {
 
     const title = document.createElement('h2');
     title.textContent = 'Skill Set';
-    title.className = 'scroll-animate text-center text-5xl sm:text-6xl font-serif italic font-bold text-[#8b4b20] drop-shadow-sm';
 
+    title.className = `
+        scroll-animate
+        text-center
+        text-5xl sm:text-6xl
+        font-serif italic font-bold
+        text-[#8b4b20]
+        drop-shadow-sm
+    `;
+
+    // ==================================================
+    // 画像
+    // ==================================================
+
+    const komaImage = document.createElement('img');
+
+    komaImage.src = `${import.meta.env.BASE_URL}img/profile/koma_chef.webp`;
+    komaImage.alt = '';
+
+    komaImage.className = `absolute scroll-animate -z-1 object-contain pointer-events-none
+        w-65 h-65
+        sm:w-75 sm:h-75
+        lg:w-90 lg:h-90
+    `;
+
+    // 画面サイズごとの画像位置調整
+    function updateKomaPosition() {
+
+        if (window.innerWidth < 640) {
+            // スマートフォン
+            komaImage.style.top = '-100px';
+            komaImage.style.left = 'calc(50% - 300px)';
+
+        } else if (window.innerWidth < 1024) {
+            // タブレット
+            komaImage.style.top = '30px';
+            komaImage.style.left = 'calc(50% - 450px)';
+
+        } else {
+            // PC
+            komaImage.style.top = '0px';
+            komaImage.style.left = 'calc(50% - 550px)';
+        }
+    }
+
+    // 初期表示時に位置を設定
+    updateKomaPosition();
+
+    // 画面サイズ変更時にも位置を更新
+    window.addEventListener('resize', updateKomaPosition);
+    
     const subtitle = document.createElement('p');
     subtitle.textContent = '- スキルセット -';
     subtitle.className = 'scroll-animate scroll-delay-1 font-serif mt-2 text-center text-lg font-bold text-[#704522]';
@@ -246,6 +294,7 @@ export function initSkillSet(container) {
     // ==================================================
 
     content.appendChild(title);
+    content.appendChild(komaImage);
     content.appendChild(subtitle);
     content.appendChild(description);
     content.appendChild(tabContainer);

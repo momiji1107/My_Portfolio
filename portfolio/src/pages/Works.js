@@ -1,5 +1,5 @@
-
 import { worksData } from '../datas/worksData.js';
+import { initScrollAnimation } from '../utils/scrollAnimation.js';
 
 export function initWorks(container) {
 
@@ -117,7 +117,7 @@ export function initWorks(container) {
 
     titleArea.innerHTML = `
         <div id="works-paper" class="relative w-full max-w-7xl mx-auto overflow-visible rounded-sm px-6 pt-10 sm:px-12 md:px-20 lg:px-28">
-            <div class="relative w-full max-w-3xl mx-auto text-center px-4 mb-12">
+            <div class="relative scroll-animate w-full max-w-3xl mx-auto text-center px-4 mb-12">
 
                 <h2 class="text-center text-5xl sm:text-6xl font-serif italic font-bold text-[#8b4b20] drop-shadow-sm">
                     Works
@@ -165,6 +165,8 @@ export function initWorks(container) {
     section.appendChild(worksList);
 
     container.appendChild(section);
+
+    initScrollAnimation(section);
 }
 
 
@@ -189,6 +191,7 @@ function createWorkRow(work, workIndex) {
     const header = document.createElement('div');
 
     header.className = `
+        scroll-animate
         w-full
         px-5 md:px-8
         flex flex-col lg:flex-row
@@ -328,17 +331,23 @@ function createWorkRow(work, workIndex) {
 
     if (work.detailUrl) {
 
-        detailButton.href = work.detailUrl;
+      // GitHub Pagesでも正しく動作するようにBASE_URLを付ける
+      detailButton.href = `${import.meta.env.BASE_URL}${work.detailUrl}`;
+
+      // 新しいタブで開く
+      detailButton.target = '_blank';
+
+      // セキュリティ対策
+      detailButton.rel = 'noopener noreferrer';
 
     } else {
 
-        // 詳細ページ未設定の場合
-        detailButton.href = '#';
+      detailButton.href = '#';
 
-        detailButton.addEventListener('click', event => {
-            event.preventDefault();
-            console.warn(`${work.title}: detailUrl が設定されていません。`);
-        });
+      detailButton.addEventListener('click', event => {
+          event.preventDefault();
+          console.warn(`${work.title}: detailUrl が設定されていません。`);
+      });
 
     }
 
