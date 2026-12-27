@@ -1,5 +1,5 @@
 import { worksData } from '../datas/worksData.js';
-import { initScrollAnimation } from '../utils/scrollAnimation.js';
+import { initScrollAnimation } from '../utils/ScrollAnimation.js';
 
 export function initWorks(container) {
 

@@ -1,6 +1,6 @@
 import { skillCategories } from '../datas/skillData.js';
 import { skillLevels } from './SkillLevel.js';
-import { initScrollAnimation } from '../utils/scrollAnimation.js';
+import { initScrollAnimation } from '../utils/ScrollAnimation.js';
 
 export function initSkillSet(container) {
     const section = document.createElement('section');

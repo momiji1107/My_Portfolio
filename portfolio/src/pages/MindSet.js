@@ -27,7 +27,7 @@ const mindsetList = [
     }
 ];
 
-import { initScrollAnimation } from '../utils/scrollAnimation.js';
+import { initScrollAnimation } from '../utils/ScrollAnimation.js';
 
 export function initMindSet(container) {
   const section = document.createElement('section');

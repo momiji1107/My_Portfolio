@@ -1,6 +1,6 @@
 
 import { newsList } from '../datas/newsData.js';
-import { initScrollAnimation } from '../utils/scrollAnimation.js';
+import { initScrollAnimation } from '../utils/ScrollAnimation.js';
 
 export function initNews(container) {
   const section = document.createElement('section');

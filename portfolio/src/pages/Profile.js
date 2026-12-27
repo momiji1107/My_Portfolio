@@ -1,4 +1,4 @@
-import { initScrollAnimation } from '../utils/scrollAnimation.js';
+import { initScrollAnimation } from '../utils/ScrollAnimation.js';
 
 export function initProfile(container) {
   const section = document.createElement('section');
