@@ -5,7 +5,7 @@ import { initScrollAnimation } from '../utils/scrollAnimation.js';
 export function initSkillSet(container) {
     const section = document.createElement('section');
     section.id = 'skillset';
-    section.className = 'relative overflow-visible w-full min-h-screen flex items-center justify-center bg-cover bg-center bg-no-repeat py-16 px-4 sm:px-6 lg:px-10';
+    section.className = 'relative overflow-visible w-full min-h-screen flex items-center justify-center bg-cover bg-center bg-no-repeat py-5 px-4 sm:px-6 lg:px-10';
 
     // ==================================================
     // コンテンツ全体

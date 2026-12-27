@@ -32,11 +32,22 @@ import { initScrollAnimation } from '../utils/scrollAnimation.js';
 export function initMindSet(container) {
   const section = document.createElement('section');
   section.id = 'mindset';
-  section.className = 'relative w-full min-h-screen flex items-center justify-center py-10 pb-20 bg-cover bg-center bg-no-repeat';
+  section.className = 'relative w-full min-h-screen flex items-center justify-center py-30 pb-40 bg-cover bg-center bg-no-repeat';
 
   // 背景を少し白くするオーバーレイ
   const overlay = document.createElement('div');
-  overlay.className = 'absolute inset-0 bg-orange-50/30';
+  overlay.className = `absolute inset-0 pointer-events-none`;
+  overlay.style.background = `
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.20) 5%,
+      rgba(255, 255, 255, 0.50) 15%,
+      rgba(255, 255, 255, 0.50) 85%,
+      rgba(255, 255, 255, 0.20) 95%,
+      rgba(255, 255, 255, 0) 100%
+    )
+  `;
 
   // メインコンテンツ
   const content = document.createElement('div');

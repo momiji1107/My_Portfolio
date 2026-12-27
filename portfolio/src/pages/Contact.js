@@ -11,7 +11,7 @@ emailjs.init({
 export function initContact(container) {
   const section = document.createElement('section');
   section.id = 'contact';
-  section.className = 'w-full min-h-[1000px] flex flex-col items-center justify-center bg-cover bg-center bg-no-repeat py-16 px-4';
+  section.className = 'relative w-full flex flex-col items-center justify-center pt-16 px-0 pb-0';
 
   section.innerHTML = `
     <!-- Paper -->
@@ -199,51 +199,90 @@ export function initContact(container) {
 
     </div>
 
-    <!-- 外部リンクボタン -->
-    <div
-      id="contact-links"
-      class="mt-10 grid w-full max-w-4xl grid-cols-2 justify-items-center gap-4 px-4 sm:grid-cols-4 sm:gap-6"
+    
+    <!-- ========================================
+        外部リンク・フッター
+    ======================================== -->
+
+    <footer
+      class="relative w-full mt-16 px-4 pt-20 pb-8 sm:pt-24 sm:pb-10"
+      style="
+        background: linear-gradient(
+          to bottom,
+          rgba(255, 140, 50, 0) 0%,
+          rgba(255, 140, 50, 0.15) 20%,
+          rgba(255, 140, 50, 0.55) 55%,
+          rgba(255, 128, 30, 0.95) 100%
+        );
+      "
     >
 
-      <!-- GitHub -->
-      <a
-        href="https://github.com/momiji1107"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="flex w-[140px] items-center justify-center rounded-xl bg-[#333333] px-4 py-3 text-base font-bold text-white shadow-lg transition duration-200 hover:-translate-y-1 hover:shadow-xl sm:w-full sm:max-w-[190px] sm:px-6 sm:py-4 sm:text-lg"
-      >
-        GitHub
-      </a>
+      <!-- フッタータイトル -->
+      <div class="mb-7 text-center">
+        <h3 class="font-serif text-3xl sm:text-4xl font-bold italic text-[#8b4b20]">
+          Others
+        </h3>
 
-      <!-- YouTube -->
-      <a
-        href="https://youtube.com/@momijigame?si=EWVWIsGWZRnOBK1l"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="flex w-[140px] items-center justify-center rounded-xl bg-[#ff0000] px-4 py-3 text-base font-bold text-white shadow-lg transition duration-200 hover:-translate-y-1 hover:shadow-xl sm:w-full sm:max-w-[190px] sm:px-6 sm:py-4 sm:text-lg"
-      >
-        YouTube
-      </a>
+        <p class="mt-1 text-sm sm:text-base font-semibold text-[#704522]">
+          - 各種リンク -
+        </p>
+      </div>
 
-      <!-- X -->
-      <a
-        href="https://x.com/momijiGameUnity"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="flex w-[140px] items-center justify-center rounded-xl bg-black px-4 py-3 text-base font-bold text-white shadow-lg transition duration-200 hover:-translate-y-1 hover:shadow-xl sm:w-full sm:max-w-[190px] sm:px-6 sm:py-4 sm:text-lg"
+      <!-- 外部リンクボタン -->
+      <div
+        id="contact-links"
+        class="mx-auto grid w-full max-w-4xl grid-cols-2 justify-items-center gap-4 sm:grid-cols-4 sm:gap-6"
       >
-        X(旧Twitter)
-      </a>
 
-      <!-- itch.io -->
-      <a
-        href="https://momijigame.itch.io/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="flex w-[140px] items-center justify-center rounded-xl bg-[#fa5c5c] px-4 py-3 text-base font-bold text-white shadow-lg transition duration-200 hover:-translate-y-1 hover:shadow-xl sm:w-full sm:max-w-[190px] sm:px-6 sm:py-4 sm:text-lg"
-      >
-        itch.io
-      </a>
+        <!-- GitHub -->
+        <a
+          href="https://github.com/momiji1107"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex w-[140px] items-center justify-center rounded-xl bg-[#333333] px-4 py-3 text-base font-bold text-white shadow-lg transition duration-200 hover:-translate-y-1 hover:shadow-xl sm:w-full sm:max-w-[190px] sm:px-6 sm:py-4 sm:text-lg"
+        >
+          GitHub
+        </a>
+
+        <!-- YouTube -->
+        <a
+          href="https://youtube.com/@momijigame?si=EWVWIsGWZRnOBK1l"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex w-[140px] items-center justify-center rounded-xl bg-[#ff0000] px-4 py-3 text-base font-bold text-white shadow-lg transition duration-200 hover:-translate-y-1 hover:shadow-xl sm:w-full sm:max-w-[190px] sm:px-6 sm:py-4 sm:text-lg"
+        >
+          YouTube
+        </a>
+
+        <!-- X -->
+        <a
+          href="https://x.com/momijiGameUnity"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex w-[140px] items-center justify-center rounded-xl bg-black px-4 py-3 text-base font-bold text-white shadow-lg transition duration-200 hover:-translate-y-1 hover:shadow-xl sm:w-full sm:max-w-[190px] sm:px-6 sm:py-4 sm:text-lg"
+        >
+          X (旧Twitter)
+        </a>
+
+        <!-- itch.io -->
+        <a
+          href="https://momijigame.itch.io/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex w-[140px] items-center justify-center rounded-xl bg-[#fa5c5c] px-4 py-3 text-base font-bold text-white shadow-lg transition duration-200 hover:-translate-y-1 hover:shadow-xl sm:w-full sm:max-w-[190px] sm:px-6 sm:py-4 sm:text-lg"
+        >
+          itch.io
+        </a>
+
+      </div>
+
+      <!-- コピーライト -->
+      <p class="mt-16 text-center text-xs text-[#ffffff]/80">
+        © 2026 Momiji Portfolio
+      </p>
+
+    </footer>
+
 
     </div>
   `;
