@@ -1,6 +1,9 @@
 import { worksData } from '../datas/worksData.js';
 import { initScrollAnimation } from '../utils/ScrollAnimation.js';
 
+const imagegap = 3; // 画像間の余白（px）
+const imagegapMax = 5; // 画像間の余白の最大値（px）
+
 export function initWorks(container) {
 
     // ========================================
@@ -26,7 +29,7 @@ export function initWorks(container) {
                 width: max-content;
                 flex-wrap: nowrap;
 
-                animation-name: works-marquee;
+                animation-name: none;
                 animation-timing-function: linear;
                 animation-iteration-count: infinite;
 
@@ -39,13 +42,10 @@ export function initWorks(container) {
                 flex: 0 0 auto;
                 flex-wrap: nowrap;
                 width: auto;
-
-                gap: 12px;
-                padding-right: 12px;
             }
 
             /* ========================================
-               画像サイズ
+            画像サイズ
             ======================================== */
 
             .works-marquee-image {
@@ -54,6 +54,9 @@ export function initWorks(container) {
 
                 aspect-ratio: 16 / 9;
                 min-width: 0;
+
+                /* 左右2pxずつ余白を確保 */
+                margin: 0 ${imagegap}px;
 
                 overflow: hidden;
                 border-radius: 10px;
@@ -66,6 +69,7 @@ export function initWorks(container) {
             @media (min-width: 768px) {
                 .works-marquee-image {
                     flex-basis: calc(40vw - 1.2rem);
+                    margin: 0 ${imagegapMax}px;
                 }
             }
 
@@ -385,29 +389,6 @@ function createWorkRow(work, workIndex) {
 
     track.className = 'works-marquee-track';
 
-    // ========================================
-    // iPhone実機調査用デバッグ表示
-    // ========================================
-
-    const debugPanel = document.createElement('div');
-
-    debugPanel.style.cssText = `
-        position: relative;
-        z-index: 10;
-        margin: 4px 12px;
-        padding: 8px;
-        background: rgba(0, 0, 0, 0.8);
-        color: white;
-        font-size: 11px;
-        font-family: monospace;
-        white-space: pre-wrap;
-        overflow-wrap: anywhere;
-    `;
-
-    debugPanel.textContent = `${work.title}: 読み込み確認中`;
-
-    row.appendChild(debugPanel);
-
     // 画像が少ない作品でも画面を埋められるようにする
     const loopImages = [...(work.images || [])];
 
@@ -454,14 +435,10 @@ function createWorkRow(work, workIndex) {
 
             image.addEventListener('load', () => {
                 console.log(`[Works] 読み込み成功: ${imageUrl}`);
-                loadedCount++;
-                updateDebug();
             });
 
             image.addEventListener('error', () => {
                 console.error(`[Works] 読み込み失敗: ${imageUrl}`);
-                errorCount++;
-                updateDebug();
             });
 
             imageFrame.appendChild(image);
@@ -470,36 +447,6 @@ function createWorkRow(work, workIndex) {
         });
 
         return group;
-    }
-
-    let loadedCount = 0;
-    let errorCount = 0;
-    let totalCount = loopImages.length * 2;
-
-    function updateDebug() {
-
-        // 現在のレイアウト情報を取得
-        const frames = [...firstGroup.children];
-        const groupStyle = getComputedStyle(firstGroup);
-
-        const frameInfo = frames.map((frame, index) => {
-            return (
-                `${index + 1}枚目:` +
-                ` left=${frame.offsetLeft}` +
-                ` width=${frame.offsetWidth}`
-            );
-        }).join('\n');
-
-        debugPanel.textContent =
-            `作品: ${work.title}\n` +
-            `Group rect: ${firstGroup.getBoundingClientRect().width}\n` +
-            `Group offsetWidth: ${firstGroup.offsetWidth}\n` +
-            `Group scrollWidth: ${firstGroup.scrollWidth}\n` +
-            `Group childElementCount: ${firstGroup.childElementCount}\n` +
-            `Group gap: ${groupStyle.gap}\n` +
-            `Group paddingRight: ${groupStyle.paddingRight}\n` +
-            `\n--- 各Frameの配置 ---\n` +
-            frameInfo;
     }
     
     // ----------------------------------------
@@ -518,53 +465,95 @@ function createWorkRow(work, workIndex) {
     track.appendChild(firstGroup);
     track.appendChild(secondGroup);
 
-    // ----------------------------------------
-    // スクロール速度と方向
-    // ----------------------------------------
-
-    // 画像1枚あたり約4秒で流れるように設定
-    // 画像枚数が多い作品ほど1周の時間を長くする
-    const secondsPerImage = 4;
-
-    track.style.animationDuration = '40s';
-
-    // 作品ごとにスクロール方向を交互にする
-    track.style.animationDirection = 
-        workIndex % 2 === 0 ? 'normal' : 'reverse';;
-
     viewport.appendChild(track);
     row.appendChild(viewport);
 
-    // HTMLへの配置が完了してからGroup幅を計算
-    requestAnimationFrame(() => {
+    // ========================================
+    // Group幅・アニメーションの設定
+    // ========================================
 
-        const firstFrame = firstGroup.querySelector('.works-marquee-image');
+    let resizeRequestId = null;
 
-        if (!firstFrame) return;
+    function updateMarquee() {
 
-        const frameWidth = firstFrame.getBoundingClientRect().width;
+        if (resizeRequestId !== null) {
+            cancelAnimationFrame(resizeRequestId);
+        }
 
-        const groupStyle = getComputedStyle(firstGroup);
+        resizeRequestId = requestAnimationFrame(() => {
 
-        const gap = parseFloat(groupStyle.gap) || 0;
-        const paddingRight = parseFloat(groupStyle.paddingRight) || 0;
+            const lastFrame = firstGroup.lastElementChild;
 
-        const groupWidth =
-            frameWidth * loopImages.length +
-            gap * (loopImages.length - 1) +
-            paddingRight;
+            if (!lastFrame) return;
 
-        // 2つのGroupに同じ幅を指定
-        firstGroup.style.width = `${groupWidth}px`;
-        secondGroup.style.width = `${groupWidth}px`;
+            // ========================================
+            // Groupの実際の幅を取得
+            // ========================================
 
-        // Trackの移動距離をGroup幅と一致させる
-        track.style.setProperty('--marquee-distance', `-${groupWidth}px`);
+            const groupLeft =
+                firstGroup.getBoundingClientRect().left;
 
-        // デバッグ情報を一度だけ更新
-        updateDebug();
+            const lastFrameRight =
+                lastFrame.getBoundingClientRect().right;
 
+            // 画面幅に応じて最後の画像の右側に余白を追加
+            const currentImageGap =
+                window.innerWidth >= 768 ? imagegapMax : imagegap;
+            const groupWidth =
+                lastFrameRight - groupLeft + currentImageGap;
+
+            // 2つのGroupに同じ幅を設定
+            firstGroup.style.width = `${groupWidth}px`;
+            secondGroup.style.width = `${groupWidth}px`;
+
+            // ========================================
+            // 移動距離
+            // ========================================
+
+            track.style.setProperty(
+                '--marquee-distance',
+                `-${groupWidth}px`
+            );
+
+            // ========================================
+            // 移動速度
+            // ========================================
+
+            const speed = 55.65;
+            const duration = groupWidth / speed;
+
+            track.style.animationDuration = `${duration}s`;
+
+            // ========================================
+            // 移動方向
+            // ========================================
+
+            track.style.animationDirection =
+                workIndex % 2 === 0 ? 'normal' : 'reverse';
+
+            // ========================================
+            // アニメーション開始
+            // ========================================
+
+            track.style.animationName = 'none';
+
+            void track.offsetWidth;
+
+            track.style.animationName = 'works-marquee';
+
+        });
+
+    }
+
+    // 初回設定
+    updateMarquee();
+
+    // 画面幅の変更にも対応
+    const resizeObserver = new ResizeObserver(() => {
+        updateMarquee();
     });
+
+    resizeObserver.observe(viewport);
 
     return row;
 }

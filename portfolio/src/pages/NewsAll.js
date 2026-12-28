@@ -1,4 +1,5 @@
 import { newsList } from '../datas/newsData.js';
+import '../style.css'
 
 export function initNewsAll(container) {
   const section = document.createElement('section');
@@ -64,10 +65,13 @@ export function initNewsAll(container) {
       <img
         src="${import.meta.env.BASE_URL}img/profile/koma_news.webp"
         alt="koma立ち絵"
-        class="absolute top-4 left-[65%] md:left-[65%] lg:left-[60%]
-        w-40 sm:w-52
+        class="absolute 
+        top-10 left-[60%] 
+        md:top-4 md:left-[65%] 
+        lg:left-[60%]
+        w-43 sm:w-52
         h-auto object-contain
-        z-50 pointer-events-none"
+        z-0 pointer-events-none"
       >
 
       <!-- タイトル -->

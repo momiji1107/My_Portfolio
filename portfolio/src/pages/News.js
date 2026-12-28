@@ -21,7 +21,7 @@ export function initNews(container) {
   const latestNews = sortedNews.slice(0, 3);
 
   section.innerHTML = `
-  <div class="w-full min-h-screen flex flex-col items-center py-0">
+  <div class="w-full min-h-screen flex flex-col items-center pb-10 py-0">
 
     <!-- タイトル -->
     <div class="text-center scroll-fade-in">
