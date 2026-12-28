@@ -32,10 +32,10 @@ export function initHeader() {
             トップ
           </a>
           <a href="#profile" class="nav-link text-sm font-medium text-white hover:font-bold transition-colors relative py-2" data-page="profile">
-            プロフィール
+            自己紹介
           </a>
           <a href="#news" class="nav-link text-sm font-medium text-white hover:font-bold transition-colors relative py-2" data-page="news">
-            おしらせ
+            最新情報
           </a>
           <a href="#works" class="nav-link text-sm font-medium text-white hover:font-bold transition-colors relative py-2" data-page="works">
             作品一覧
@@ -44,7 +44,7 @@ export function initHeader() {
             スキルセット
           </a>
           <a href="#mindset" class="nav-link text-sm font-medium text-white hover:font-bold transition-colors relative py-2" data-page="mindset">
-            マインドセット
+            価値観・個人理念
           </a>
           <a href="#contact" class="nav-link text-sm font-medium text-white hover:font-bold transition-colors relative py-2" data-page="contact">
             お問い合わせ
@@ -65,11 +65,11 @@ export function initHeader() {
       <!-- モバイルナビゲーションメニュー -->
       <div id="mobile-menu" class="hidden sm:hidden border-t border-neutral-200/80 bg-orange/20 px-4 py-3 space-y-1">
         <a href="#top" class="block rounded-lg px-3 py-2.5 text-base font-medium text-white hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white" data-page="top">トップ</a>
-        <a href="#profile" class="block rounded-lg px-3 py-2.5 text-base font-medium text-white hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white" data-page="profile">プロフィール</a>
-        <a href="#news" class="block rounded-lg px-3 py-2.5 text-base font-medium text-white hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white" data-page="news">おしらせ</a>
+        <a href="#profile" class="block rounded-lg px-3 py-2.5 text-base font-medium text-white hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white" data-page="profile">自己紹介</a>
+        <a href="#news" class="block rounded-lg px-3 py-2.5 text-base font-medium text-white hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white" data-page="news">最新情報</a>
         <a href="#works" class="block rounded-lg px-3 py-2.5 text-base font-medium text-white hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white" data-page="works">作品集</a>
         <a href="#skillset" class="block rounded-lg px-3 py-2.5 text-base font-medium text-white hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white" data-page="skillset">スキルセット</a>
-        <a href="#mindset" class="block rounded-lg px-3 py-2.5 text-base font-medium text-white hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white" data-page="mindset">マインドセット</a>
+        <a href="#mindset" class="block rounded-lg px-3 py-2.5 text-base font-medium text-white hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white" data-page="mindset">価値観・個人理念</a>
         <a href="#contact" class="block rounded-lg px-3 py-2.5 text-base font-medium text-white hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white" data-page="contact">お問い合わせ</a>
       </div>
     </header>

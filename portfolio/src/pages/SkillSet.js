@@ -200,6 +200,7 @@ export function initSkillSet(container) {
         card.appendChild(levelLabel);
         card.appendChild(level);
         card.appendChild(line);
+        card.appendChild(description);
 
         return card;
     }

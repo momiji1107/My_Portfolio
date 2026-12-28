@@ -26,12 +26,19 @@ main::before {
     inset: 0;
 
     background-image: var(--section-background);
-    background-size: cover;
-    background-position: center;
+    background-size: auto;
+    background-position: center center;
     background-repeat: no-repeat;
 
     z-index: -1;
     pointer-events: none;
+}
+
+/* 縦長のスマホ向け */
+@media (max-aspect-ratio: 3/4) {
+    main::before {
+        background-size: auto 100%;
+    }
 }
 
 /* ========================================
