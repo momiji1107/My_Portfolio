@@ -5,7 +5,7 @@ import { initScrollAnimation } from '../utils/ScrollAnimation.js';
 export function initNews(container) {
   const section = document.createElement('section');
   section.id = 'news';
-  section.className = 'w-full min-h-screen flex items-center justify-center bg-cover bg-center bg-no-repeat overflow-x-hidden';
+  section.className = 'relative w-full min-h-screen flex flex-col items-center justify-center overflow-x-clip overflow-y-visible';
 
   // ========================================
   // ニュースを日付の新しい順に並べる

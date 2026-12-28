@@ -31,7 +31,7 @@ export function initSkillSet(container) {
     `;
 
     // ==================================================
-    // 画像
+    // キャラ画像
     // ==================================================
 
     const komaImage = document.createElement('img');
@@ -51,7 +51,7 @@ export function initSkillSet(container) {
         if (window.innerWidth < 640) {
             // スマートフォン
             komaImage.style.top = '-100px';
-            komaImage.style.left = 'calc(50% - 300px)';
+            komaImage.style.left = 'calc(50% - 260px)';
 
         } else if (window.innerWidth < 1024) {
             // タブレット
