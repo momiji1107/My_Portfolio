@@ -1,4 +1,3 @@
-
 const mindsetList = [
     {
         number: '01',

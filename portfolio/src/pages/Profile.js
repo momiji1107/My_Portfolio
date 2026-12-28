@@ -33,9 +33,9 @@ export function initProfile(container) {
         <p class="scroll-animate scroll-delay-2 mt-8 text-lg text-neutral-950 font-bold font-mono leading-relaxed"
         style="text-shadow: 0px 0px 10px rgb(255, 239, 210);">
           ゲームクリエイターになるため日々勉強中。<br/>
-          幼い頃から"ものづくり"が大好きで、<br/>
+          幼い頃から<span class="text-[#ff4500]">"ものづくり"</span>が大好きで、<br/>
           現在はその情熱をゲーム制作に注いでいる。<br/>
-          新しい体験へのわくわくと心に残る想い出を届けたい。<br/>
+          <span class="text-[#ff4500]">新しい体験へのわくわく</span>と<span class="text-[#ff4500]">心に残る想い出</span>を届けたい。<br/>
           好きな食べ物はお寿司とパスタ。<br/>
           #GameDesign #Unity #Programming
         </p>

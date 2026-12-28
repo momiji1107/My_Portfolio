@@ -1,6 +1,9 @@
 import { worksData } from '../datas/worksData.js';
 import { initScrollAnimation } from '../utils/ScrollAnimation.js';
 
+const imagegap = 3; // 画像間の余白（px）
+const imagegapMax = 5; // 画像間の余白の最大値（px）
+
 export function initWorks(container) {
 
     // ========================================
@@ -17,52 +20,63 @@ export function initWorks(container) {
                     transform: translateX(0);
                 }
                 to {
-                    transform: translateX(-50%);
+                    transform: translateX(var(--marquee-distance));
                 }
             }
 
             .works-marquee-track {
                 display: flex;
                 width: max-content;
-                animation-name: works-marquee;
+                flex-wrap: nowrap;
+
+                animation-name: none;
                 animation-timing-function: linear;
                 animation-iteration-count: infinite;
-                will-change: transform;
-            }
 
-            /* ホバーしてもアニメーションを停止しない */
+                will-change: transform;
+                backface-visibility: hidden;
+            }
 
             .works-marquee-group {
                 display: flex;
-                flex-shrink: 0;
-                gap: 12px;
-                padding-right: 12px;
+                flex: 0 0 auto;
+                flex-wrap: nowrap;
+                width: auto;
             }
 
             /* ========================================
-               画像サイズ
+            画像サイズ
             ======================================== */
 
             .works-marquee-image {
-                flex: 0 0 calc((100vw - 2rem) / 1.7);
+                /* スマホ：1.7枚程度 */
+                flex: 0 0 calc(58.8235vw - 1.1765rem);
+
                 aspect-ratio: 16 / 9;
+                min-width: 0;
+
+                /* 左右2pxずつ余白を確保 */
+                margin: 0 ${imagegap}px;
+
                 overflow: hidden;
                 border-radius: 10px;
                 border: 2px solid rgba(255, 255, 255, 0.9);
                 box-shadow: 0 5px 14px rgba(100, 50, 10, 0.18);
+                box-sizing: border-box;
             }
 
             /* タブレット：2.5枚程度 */
             @media (min-width: 768px) {
                 .works-marquee-image {
-                    flex-basis: calc((100vw - 3rem) / 2.5);
+                    flex-basis: calc(40vw - 1.2rem);
+                    margin: 0 ${imagegapMax}px;
                 }
             }
 
-            /* PC：3枚＋次の画像が少し見える */
+            /* PC：3枚程度 */
             @media (min-width: 1280px) {
                 .works-marquee-image {
-                    flex-basis: calc((100vw - 3rem) / 3);
+                    flex-basis: calc(33.3333vw - 1rem);
                 }
             }
 
@@ -101,7 +115,7 @@ export function initWorks(container) {
         relative w-full min-h-screen
         flex flex-col items-center
         overflow-x-hidden
-        pb-16
+        pb-20
     `;
 
     // ========================================
@@ -130,7 +144,7 @@ export function initWorks(container) {
                 <img
                     src="${import.meta.env.BASE_URL}img/profile/koma_mechanic.webp"
                     alt=""
-                    class="absolute top-10 right-0 w-55 h-55
+                    class="absolute top-5 -right-5 w-55 h-55
                       sm:top-15 sm:-right-5 sm:w-70 sm:h-70
                       md:top-15 md:right-0 md:w-70 md:h-70
                       lg:-top-10 lg:-right-20 lg:w-80 lg:h-80
@@ -271,7 +285,7 @@ function createWorkRow(work, workIndex) {
     tagsArea.className = `
         flex flex-wrap
         items-center
-        gap-2
+        gap-1 sm:gap-2
         ml-0 lg:ml-1
     `;
 
@@ -404,55 +418,142 @@ function createWorkRow(work, workIndex) {
         loopImages.forEach((imagePath, index) => {
 
             const imageFrame = document.createElement('div');
-
             imageFrame.className = 'works-marquee-image';
 
             const image = document.createElement('img');
 
-            image.src = `${import.meta.env.BASE_URL}${imagePath}`;
+            const imageUrl = `${import.meta.env.BASE_URL}${imagePath}`;
+
+            image.src = imageUrl;
 
             image.alt = isDuplicate
                 ? ''
                 : `${work.title} の作品画像 ${index + 1}`;
 
-            image.loading = 'lazy';
+            image.loading = 'eager';
             image.draggable = false;
 
-            imageFrame.appendChild(image);
+            image.addEventListener('load', () => {
+                console.log(`[Works] 読み込み成功: ${imageUrl}`);
+            });
 
+            image.addEventListener('error', () => {
+                console.error(`[Works] 読み込み失敗: ${imageUrl}`);
+            });
+
+            imageFrame.appendChild(image);
             group.appendChild(imageFrame);
 
         });
 
         return group;
     }
-
+    
     // ----------------------------------------
     // 同じ画像グループを2つ配置
     // ----------------------------------------
 
     const firstGroup = createImageGroup();
 
-    const secondGroup = createImageGroup(true);
+    // 1つ目のグループをそのまま複製する
+    // これにより2つのグループの幅を完全に一致させる
+    const secondGroup = firstGroup.cloneNode(true);
 
+    secondGroup.setAttribute('aria-hidden', 'true');
+
+    // 画像グループを配置
     track.appendChild(firstGroup);
     track.appendChild(secondGroup);
 
-    // ----------------------------------------
-    // スクロール速度と方向
-    // ----------------------------------------
+    viewport.appendChild(track);
+    row.appendChild(viewport);
 
-    track.style.animationDuration =
-        `${40 + (workIndex % 3) * 8}s`;
+    // ========================================
+    // Group幅・アニメーションの設定
+    // ========================================
 
-    // 作品ごとにスクロール方向を交互にする
-    if (workIndex % 2 === 1) {
-        track.style.animationDirection = 'reverse';
+    let resizeRequestId = null;
+
+    function updateMarquee() {
+
+        if (resizeRequestId !== null) {
+            cancelAnimationFrame(resizeRequestId);
+        }
+
+        resizeRequestId = requestAnimationFrame(() => {
+
+            const lastFrame = firstGroup.lastElementChild;
+
+            if (!lastFrame) return;
+
+            // ========================================
+            // Groupの実際の幅を取得
+            // ========================================
+
+            const groupLeft =
+                firstGroup.getBoundingClientRect().left;
+
+            const lastFrameRight =
+                lastFrame.getBoundingClientRect().right;
+
+            // 画面幅に応じて最後の画像の右側に余白を追加
+            const currentImageGap =
+                window.innerWidth >= 768 ? imagegapMax : imagegap;
+            const groupWidth =
+                lastFrameRight - groupLeft + currentImageGap;
+
+            // 2つのGroupに同じ幅を設定
+            firstGroup.style.width = `${groupWidth}px`;
+            secondGroup.style.width = `${groupWidth}px`;
+
+            // ========================================
+            // 移動距離
+            // ========================================
+
+            track.style.setProperty(
+                '--marquee-distance',
+                `-${groupWidth}px`
+            );
+
+            // ========================================
+            // 移動速度
+            // ========================================
+
+            const speed = 55.65;
+            const duration = groupWidth / speed;
+
+            track.style.animationDuration = `${duration}s`;
+
+            // ========================================
+            // 移動方向
+            // ========================================
+
+            track.style.animationDirection =
+                workIndex % 2 === 0 ? 'normal' : 'reverse';
+
+            // ========================================
+            // アニメーション開始
+            // ========================================
+
+            track.style.animationName = 'none';
+
+            void track.offsetWidth;
+
+            track.style.animationName = 'works-marquee';
+
+        });
+
     }
 
-    viewport.appendChild(track);
+    // 初回設定
+    updateMarquee();
 
-    row.appendChild(viewport);
+    // 画面幅の変更にも対応
+    const resizeObserver = new ResizeObserver(() => {
+        updateMarquee();
+    });
+
+    resizeObserver.observe(viewport);
 
     return row;
 }
